@@ -13,7 +13,7 @@
     "typecheck": "tsc --noEmit",
     "test": "node --experimental-strip-types --test tests/*.test.mjs",
     "doctor": "npx expo-doctor",
-    "bundle": "expo export --platform all --output-dir dist"
+    "bundle": "expo export --platform android --output-dir dist/android && expo export --platform ios --output-dir dist/ios"
   },
   "dependencies": {
     "expo": "~58.0.0",
