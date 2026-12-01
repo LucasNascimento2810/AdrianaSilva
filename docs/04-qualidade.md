@@ -1,6 +1,6 @@
 # Plano de testes e qualidade
 
-Não há resultados aprovados registrados neste documento. Os seis testes unitários de model.ts foram escritos, mas execução ainda precisa ser comprovada. Toda evidência deve indicar data, ambiente, commit, versão, aparelho/OS, esperado, obtido e status.
+CI original (run 46759843817): npm install passou; Expo install --check falhou por quatro incompatibilidades; demais etapas puladas. Versão 0.1.1 alinha dependências ao log e amplia testes de seis para dez. Resultados novos devem ser confirmados no Actions. Toda evidência deve indicar data, ambiente, commit, versão, aparelho/OS, esperado, obtido e status.
 
 | Caso | Cenário | Resultado esperado | Prioridade |
 |---|---|---|---|
@@ -22,6 +22,9 @@ Não há resultados aprovados registrados neste documento. Os seis testes unitá
 
 ## Estratégia
 Unitários para regras puras; integração para banco/API e autorização; E2E para fluxos críticos; testes físicos Android/iOS; regressão por release. CI atual proposto em .github/workflows/mobile-ci.yml. Guardar lockfile depois da primeira instalação validada; usar npm ci em CI após isso. Definir metas de desempenho com baseline em aparelhos reais (tempo de abertura, fluidez, vídeo, falhas). Não inventar métricas.
+
+## Compilação adicional e regressão
+CI verifica Android debug (Gradle) e iOS simulador (Xcode 27, sem assinatura) após bundles. Lockfile gerado como artefato temporário: versionar após validação. Testar data inválida/bissexta, duração inválida, histórico entre faixas, armazenamento corrompido e reset explícito. Testar retorno do background, virada de dia, fonte ampliada, leitor de tela e persistência após reinício em aparelhos. Nenhum teste físico inferido a partir de CI.
 
 ## Gate de release
 Sem falhas P0/P1 não aceitas, testes obrigatórios verdes, riscos e exceções explicitamente aprovados, revisão de segurança/conteúdo, backup e rollback. Bug report: versão, ambiente, passos, esperado/obtido, gravidade, evidência redigida, correção e reteste.

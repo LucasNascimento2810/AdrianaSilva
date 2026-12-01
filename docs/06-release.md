@@ -14,3 +14,6 @@ Versão/commit; build reproduzível; CI verde; evidência Android/iOS; changelog
 
 ## Operação
 Registrar incidentes e responsáveis; priorizar perda de dados, segurança e indisponibilidade. Monitorar erros, disponibilidade, custos e capacidade da mídia sem dados pessoais em logs. Mudanças em produção passam por revisão, homologação e rollback. Definir limites de manutenção em documento comercial privado. Não garantir prazos de revisão das lojas.
+
+## Evidências de desenvolvimento 0.1.1
+CI pode gerar APK debug não autônomo (Metro) e compilar iOS para simulador sem assinatura. Não confundir com APK preview autônomo ou IPA para aparelho. EAS preview/storeBeta permanece para distribuição controlada, sem submissão automática. Validar conta, identificadores, credenciais e custos antes de iniciar EAS.

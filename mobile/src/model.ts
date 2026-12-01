@@ -35,6 +35,35 @@ export function dateKey(d=new Date()){return [d.getFullYear(),String(d.getMonth(
 export function dayOffset(n:number,base=new Date()){const d=new Date(base);d.setHours(12,0,0,0);d.setDate(d.getDate()+n);return d}
 export function dailyPlan(age:number,d:Date){const a=available(age);if(!a.length)return [];const offset=(d.getDay()+6)%7;return Array.from({length:Math.min(3,a.length)},(_,i)=>a[(offset*2+i)%a.length]);}
 export type RecordItem={id:string;date:string;minutes:number};
-export function recordActivity(history:RecordItem[],age:number,id:string,date:string,minutes:number,today=dateKey()){if(!available(age).some(a=>a.id===id)||date>today||!/^\d{4}-\d{2}-\d{2}$/.test(date)||history.some(h=>h.id===id&&h.date===date))return history;return [...history,{id,date,minutes:Math.max(0,Math.floor(minutes)||0)}];}
+export function isCalendarDate(value:unknown): value is string {
+  if(typeof value!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(value))return false;
+  const date=new Date(value+'T00:00:00.000Z');
+  return Number.isFinite(date.getTime())&&date.toISOString().slice(0,10)===value;
+}
+export function recordActivity(history:RecordItem[],age:number,id:string,date:string,minutes:number,today=dateKey()){
+  if(!available(age).some(a=>a.id===id)||!isCalendarDate(date)||!isCalendarDate(today)||date>today||!Number.isFinite(minutes)||!Number.isSafeInteger(Math.floor(minutes))||minutes<0||history.some(h=>h.id===id&&h.date===date))return history;
+  return [...history,{id,date,minutes:Math.floor(minutes)}];
+}
+export type Demo={age:number;favorites:string[];history:RecordItem[]};
+export const initialDemo=():Demo=>({age:6,favorites:[],history:[]});
+// Fail closed on malformed data. The user may explicitly reset the fictional demo.
+export function decodeDemo(raw:string):Demo {
+  const value:unknown=JSON.parse(raw);
+  if(!value||typeof value!=='object')throw new Error('Invalid demo');
+  const d=value as Partial<Demo>;
+  if(typeof d.age!=='number'||!Number.isInteger(d.age)||d.age<0||d.age>18||!Array.isArray(d.favorites)||!Array.isArray(d.history))throw new Error('Invalid demo');
+  const ids=new Set(activities.map(a=>a.id));
+  if(!d.favorites.every(id=>typeof id==='string'&&ids.has(id)))throw new Error('Invalid favorites');
+  const seen=new Set<string>();
+  const history=d.history.map(h=>{
+    if(!h||typeof h.id!=='string'||!ids.has(h.id)||!isCalendarDate(h.date)||typeof h.minutes!=='number'||!Number.isSafeInteger(h.minutes)||h.minutes<0)throw new Error('Invalid history');
+    const key=h.id+':'+h.date;
+    if(seen.has(key))throw new Error('Duplicate history');
+    seen.add(key);
+    return {id:h.id,date:h.date,minutes:h.minutes};
+  });
+  return {age:d.age,favorites:[...new Set(d.favorites)],history};
+}
+
 export const phases=[[0,3,'Primeiros movimentos'],[4,6,'Explorando o próprio corpo'],[7,9,'Tempo de explorar'],[10,12,'Novas possibilidades'],[13,18,'Pequenas grandes descobertas']] as const;
 export function phase(age:number){return phases.find(([min,max])=>min<=age&&age<=max)?.[2]??'Perfil de demonstração'}

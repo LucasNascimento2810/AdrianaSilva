@@ -22,3 +22,9 @@ Artefato, versão, data, critério, quem aprovou, ressalvas, evidência privada 
 - Migração inicial de catálogo, navegação e rotina demonstrativos; EAS e pipeline proposto.
 - Documentação de engenharia, requisitos, roadmap, testes, segurança e release.
 - Pendências: validação da build, backend, vídeo, conteúdo, billing e distribuição.
+
+### 0.1.1 — endurecimento técnico (não publicada)
+- CI original #3 instalou dependências, falhou em Expo install --check: Expo ~58.1.0, RN 0.88.1, tipos React ~19.3.0 e TS ~6.0.3 exigidos.
+- Dependências alinhadas, validação de calendário/duração e armazenamento, reset explícito, atualização do relógio ao retornar ao app, componentes e tema separados.
+- CI ampliado: testes de domínio, artefato de lockfile, bundles e compilação nativa de desenvolvimento (Android debug/iOS simulador sem assinatura).
+- Sem merge, sem publicação, sem dados reais. Resultados do novo CI, lockfile versionado, build EAS assinado e smoke físico continuam gates abertos.

@@ -25,3 +25,10 @@ ADR-002: preservar site e painel web durante migração. Status: adotada.
 ADR-003: backend gerenciado e banco relacional são candidatos, fornecedor ainda não escolhido. Comparar custo, segurança, residência/transferência de dados, mídia, recuperação e portabilidade antes de decidir.
 ADR-004: billing digital conforme regras de cada loja; nenhuma cobrança no piloto. Status: diretriz.
 ADR-005: identificadores de pacote, arquitetura definitiva, biblioteca de navegação e estratégia de mídia dependem de validação técnica.
+
+## Organização incremental (0.1.1)
+- `src/App.tsx`: composição, navegação e estado demonstrativo.
+- `src/components.tsx`: controles e componentes de apresentação reutilizáveis.
+- `src/theme.ts`: tokens e estilos compartilhados.
+- `src/model.ts`: regras puras, calendário, registros e validação de persistência; sem dependência nativa.
+- Próximo passo: separar telas e hook de persistência quando os fluxos forem validados. Não introduzir router/backend nesta correção de fundação.

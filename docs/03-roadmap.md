@@ -16,8 +16,8 @@ A proposta previa piloto web. A intenção recente é antecipar o app nativo e p
 ## Backlog prioritário
 | ID | Prioridade | Item | Estado |
 |---|---|---|---|
-| DEV-001 | P0 | Validar dependências, lockfile, typecheck, testes, Expo Doctor e bundles | Aberto |
-| DEV-002 | P0 | Smoke Android/iOS e registro de evidências | Aberto |
+| DEV-001 | P0 | Validar dependências, lockfile, typecheck, testes, Expo Doctor e bundles | Em revisão: correções CI; aguardando evidências e lockfile versionado |
+| DEV-002 | P0 | Smoke Android/iOS e registro de evidências | Bloqueado: build assinado e aparelhos físicos |
 | DEV-003 | P0 | Escolher backend, modelar permissões e ambientes | Aberto |
 | DEV-004 | P0 | Privacidade, autorização de conteúdo e isolamento de dados | Aberto |
 | DEV-005 | P1 | Autenticação, perfil e cálculo de idade | Aberto |

@@ -1,4 +1,4 @@
-# Passinhos · aplicativo nativo (prévia técnica 0.1.0)
+# Passinhos · aplicativo nativo (prévia técnica 0.1.1)
 
 React Native + Expo SDK 58 + TypeScript. Android e iOS, sem WebView. O protótipo web na raiz permanece intacto e independente do app. Identidade, nome e identificadores de pacote provisórios. Não distribua a famílias reais antes de aprovação do conteúdo e da infraestrutura.
 
@@ -8,7 +8,7 @@ Requisitos: Node >=22.13, npm, Expo Go compatível com SDK 58 (ou development bu
 
 ```bash
 cd mobile
-npm install
+npm install # use npm ci once the validated lockfile is committed
 npx expo install --check
 npm run typecheck
 npm test
@@ -42,4 +42,4 @@ O perfil preview produz APK Android para instalação por link. Para iOS, regist
 4. APK/TestFlight apenas com dados fictícios até passar pelos gates de privacidade e conteúdo. Piloto de 10–15 responsáveis após validação.
 5. Cobrança posterior ao piloto, conforme regras das lojas para assinaturas digitais. Contas e taxas de lojas em nome da cliente conforme proposta.
 
-Não há evidência de execução dos testes ou da compilação neste ambiente; os comandos acima são critérios de validação, não resultados.
+O CI registra os resultados por commit. O APK debug de CI, se gerado, é para desenvolvimento (pode depender do Metro); não substitui o APK EAS preview autônomo. A compilação iOS de CI é para simulador, sem assinatura, não instalável em iPhone físico. Consulte docs/04-qualidade.md e docs/07-registro.md. Não distribua o protótipo a famílias reais.
