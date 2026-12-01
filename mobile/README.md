@@ -8,7 +8,7 @@ Requisitos: Node >=22.13, npm, Expo Go compatível com SDK 58 (ou development bu
 
 ```bash
 cd mobile
-npm install # use npm ci once the validated lockfile is committed
+npm ci
 npx expo install --check
 npm run typecheck
 npm test

@@ -31,3 +31,9 @@ Artefato, versão, data, critério, quem aprovou, ressalvas, evidência privada 
 
 - CI #5: 10/10 testes passaram, npm install e compatibilidade Expo aprovados. Typecheck falhou na prop StatusBar.backgroundColor removida no RN 0.88; corrigida em fa0f71d.
 - CI #6: testes, dependências e typecheck passaram. Expo Doctor 19/20: propriedade splash legada inválida no SDK 58; removida nesta revisão. Splash personalizado fica para identidade aprovada. Lockfile foi gerado como artefato, ainda não versionado.
+
+#### DEV-001 / BUG-001 — levantamento 001
+- BUG-001 reproduzido no CI 46769863713 (App.tsx 51:73, TS2769); prop incompatível removida em `fa0f71d`. CI #7 em `8f1d13e` passou integralmente: verify, Android debug e iOS simulador; 10/10 unitários, 20/20 Doctor, TypeScript, exports Android/iOS.
+- Lockfile real v3 recuperado do CI #5, validado contra manifest e versionado. `npm ci` obrigatório; guard de consistência de versão 0.1.1 em package/app/lock. Nova execução deve confirmar a revisão.
+- Risco: 3 ocorrências moderadas de minimatch via Expo fingerprint; auditoria não reportou altas/críticas. Não usar fix --force que rebaixaria Expo 58 para 52. Tratar antes de lançamento.
+- Sem alteração da demo web, merge, publicação, credenciais ou dados reais. DEV-002 permanece teste físico com build apropriado.

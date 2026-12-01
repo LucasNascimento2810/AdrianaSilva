@@ -25,15 +25,9 @@ jobs:
         with:
           node-version: '22'
       - run: npm test
-      - name: Install dependencies
-        run: |
-          if test -f package-lock.json; then npm ci --no-audit --no-fund; else npm install --no-audit --no-fund; fi
-      - uses: actions/upload-artifact@v4
-        with:
-          name: mobile-lockfile
-          path: mobile/package-lock.json
-          retention-days: 3
-          if-no-files-found: error
+      - name: Validate version consistency
+        run: node -e "const p=require('./package.json'), a=require('./app.json').expo, l=require('./package-lock.json'); if(p.version!==a.version || p.version!==l.version || p.version!==l.packages[''].version) process.exit(1)"
+      - run: npm ci --no-audit --no-fund
       - run: npx expo install --check
       - run: npm run typecheck
       - run: npx expo-doctor
@@ -58,10 +52,6 @@ jobs:
         with:
           distribution: temurin
           java-version: '17'
-      - uses: actions/download-artifact@v4
-        with:
-          name: mobile-lockfile
-          path: mobile
       - run: npm ci --no-audit --no-fund
       - run: npx expo prebuild --platform android --no-install
       - run: ./gradlew :app:assembleDebug --no-daemon
@@ -86,10 +76,6 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - uses: actions/download-artifact@v4
-        with:
-          name: mobile-lockfile
-          path: mobile
       - run: npm ci --no-audit --no-fund
       - run: npx expo prebuild --platform ios --no-install
       - run: pod install
