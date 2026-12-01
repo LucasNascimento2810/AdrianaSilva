@@ -28,3 +28,6 @@ Artefato, versão, data, critério, quem aprovou, ressalvas, evidência privada 
 - Dependências alinhadas, validação de calendário/duração e armazenamento, reset explícito, atualização do relógio ao retornar ao app, componentes e tema separados.
 - CI ampliado: testes de domínio, artefato de lockfile, bundles e compilação nativa de desenvolvimento (Android debug/iOS simulador sem assinatura).
 - Sem merge, sem publicação, sem dados reais. Resultados do novo CI, lockfile versionado, build EAS assinado e smoke físico continuam gates abertos.
+
+- CI #5: 10/10 testes passaram, npm install e compatibilidade Expo aprovados. Typecheck falhou na prop StatusBar.backgroundColor removida no RN 0.88; corrigida em fa0f71d.
+- CI #6: testes, dependências e typecheck passaram. Expo Doctor 19/20: propriedade splash legada inválida no SDK 58; removida nesta revisão. Splash personalizado fica para identidade aprovada. Lockfile foi gerado como artefato, ainda não versionado.

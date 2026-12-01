@@ -28,3 +28,7 @@ CI verifica Android debug (Gradle) e iOS simulador (Xcode 27, sem assinatura) ap
 
 ## Gate de release
 Sem falhas P0/P1 não aceitas, testes obrigatórios verdes, riscos e exceções explicitamente aprovados, revisão de segurança/conteúdo, backup e rollback. Bug report: versão, ambiente, passos, esperado/obtido, gravidade, evidência redigida, correção e reteste.
+
+## Evidências intermediárias de 01/12/2026
+- [CI #5](https://github.com/LucasNascimento2810/AdrianaSilva/actions/runs/46770053814): 10 testes aprovados; npm install e Expo install --check aprovados; typecheck reprovado por prop StatusBar.backgroundColor.
+- [CI #6](https://github.com/LucasNascimento2810/AdrianaSilva/actions/runs/46770265919): typecheck aprovado após remoção da prop; Expo Doctor 19/20 (splash legado). Removida configuração obsoleta; validar próxima execução. Bundles e builds nativos não executados nessas rodadas.
