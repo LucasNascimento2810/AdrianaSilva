@@ -24,7 +24,7 @@ CI original (run 46759843817): npm install passou; Expo install --check falhou p
 Unitários para regras puras; integração para banco/API e autorização; E2E para fluxos críticos; testes físicos Android/iOS; regressão por release. CI atual proposto em .github/workflows/mobile-ci.yml. Lockfile versionado; npm ci obrigatório no CI. Definir metas de desempenho com baseline em aparelhos reais (tempo de abertura, fluidez, vídeo, falhas). Não inventar métricas.
 
 ## Compilação adicional e regressão
-CI verifica Android debug (Gradle) e iOS simulador (Xcode 27, sem assinatura) após bundles. Lockfile original recuperado do artefato CI #5 e versionado; nova execução comprovará o commit. Testar data inválida/bissexta, duração inválida, histórico entre faixas, armazenamento corrompido e reset explícito. Testar retorno do background, virada de dia, fonte ampliada, leitor de tela e persistência após reinício em aparelhos. Nenhum teste físico inferido a partir de CI.
+CI verifica Android debug (Gradle) e iOS simulador (Xcode 27, sem assinatura) após bundles. Lockfile original recuperado do artefato CI #5 e versionado; o CI #8 confirmou o lockfile versionado. Testar data inválida/bissexta, duração inválida, histórico entre faixas, armazenamento corrompido e reset explícito. Testar retorno do background, virada de dia, fonte ampliada, leitor de tela e persistência após reinício em aparelhos. Nenhum teste físico inferido a partir de CI.
 
 ## Gate de release
 Sem falhas P0/P1 não aceitas, testes obrigatórios verdes, riscos e exceções explicitamente aprovados, revisão de segurança/conteúdo, backup e rollback. Bug report: versão, ambiente, passos, esperado/obtido, gravidade, evidência redigida, correção e reteste.
@@ -36,4 +36,14 @@ Sem falhas P0/P1 não aceitas, testes obrigatórios verdes, riscos e exceções 
 ## DEV-001 / BUG-001 — levantamento 001
 - [CI 46769863713](https://github.com/LucasNascimento2810/AdrianaSilva/actions/runs/46769863713): TS2769 App.tsx 51:73, prop StatusBar.backgroundColor ausente no RN 0.88; correção `fa0f71d`.
 - [CI #7](https://github.com/LucasNascimento2810/AdrianaSilva/actions/runs/46770500700), `8f1d13e`: verify, Android debug Gradle e iOS Simulator Xcode concluídos com sucesso. 10/10 testes, Expo Doctor 20/20, TypeScript, dependências, ambos exports. Auditoria: 3 moderadas (minimatch transitivo); nenhuma alta/crítica reportada. Não aplicar downgrade forçado para Expo 52.
-- Versão 0.1.1 em package/app/lock, Android versionCode 2 e iOS buildNumber 2. CI exige consistência e npm ci nos três jobs. Nova execução ainda deve ser confirmada. Sem teste físico ou distribuição.
+- Versão 0.1.1 em package/app/lock, Android versionCode 2 e iOS buildNumber 2. CI exige consistência e npm ci nos três jobs. A revalidação está registrada abaixo. Sem teste físico ou distribuição.
+
+## Encerramento DEV-001 — 02/12/2026
+
+Esperado: os três jobs concluídos com sucesso com o lockfile versionado. Resultado: **aprovado (3/3)** no [CI #8](https://github.com/LucasNascimento2810/AdrianaSilva/actions/runs/46772436889), versão 0.1.1, commit `537f6f25dc0c59ac606ffee8842858b725e83138`.
+
+- `verify` (Ubuntu/Node 22): 10/10 unitários, instalação reproduzível, consistência de versão, Expo install --check, TypeScript, Expo Doctor 20/20 e bundles Android/iOS aprovados. A auditoria passou o limiar de alta severidade; três ocorrências moderadas, sem altas/críticas reportadas ([SEC-05.1](https://github.com/LucasNascimento2810/AdrianaSilva/issues/2)).
+- `android-native`: Gradle `:app:assembleDebug` aprovado e APK debug anexado à execução; não é evidência de instalação ou distribuição.
+- `ios-native`: CocoaPods e compilação no Xcode para simulador aprovados, sem assinatura; não instala em iPhone físico.
+
+Sem teste em aparelhos, dados reais, merge ou publicação. O roteiro e a coleta de evidências físicas seguem em [DEV-002](https://github.com/LucasNascimento2810/AdrianaSilva/issues/3); M0 ainda aberto.
