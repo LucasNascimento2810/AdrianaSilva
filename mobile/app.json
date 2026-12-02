@@ -1,0 +1,24 @@
+{
+  "expo": {
+    "name": "Passinhos Beta",
+    "slug": "passinhos",
+    "version": "0.1.1",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "scheme": "passinhos",
+    "platforms": [
+      "android",
+      "ios"
+    ],
+    "ios": {
+      "bundleIdentifier": "com.passinhos.app",
+      "supportsTablet": true,
+      "buildNumber": "2"
+    },
+    "android": {
+      "package": "com.passinhos.app",
+      "versionCode": 2,
+      "allowBackup": false
+    }
+  }
+}
