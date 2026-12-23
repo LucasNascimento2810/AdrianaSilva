@@ -1,0 +1,32 @@
+{
+  "expo": {
+    "name": "Mooo Babys",
+    "slug": "mooo-babys",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "icon": "./assets/mooo.png",
+    "userInterfaceStyle": "light",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "br.com.mooobabys.piloto"
+    },
+    "android": {
+      "adaptiveIcon": {
+        "backgroundColor": "#FFF1D6",
+        "foregroundImage": "./assets/mooo.png"
+      },
+      "package": "br.com.mooobabys.piloto",
+      "allowBackup": false,
+      "predictiveBackGestureEnabled": false
+    },
+    "web": {
+      "favicon": "./assets/mooo.png",
+      "bundler": "metro"
+    },
+    "plugins": [
+      "expo-font",
+      "expo-video",
+      "expo-notifications"
+    ]
+  }
+}
